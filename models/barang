@@ -1,0 +1,31 @@
+"use strict";
+const { Model } = require("sequelize");
+
+module.exports = (sequelize, DataTypes) => {
+  class Users extends Model {
+    static associate(models) {
+      // define association here
+    }
+  }
+  Users.init(
+    {
+      nama: {
+        type: Sequelize.STRING
+      },
+      kode: {
+        type: Sequelize.STRING
+      },
+      stok: {
+        type: Sequelize.INTEGER
+      },
+      lokasi_rak: {
+        type: Sequelize.TEXT
+      },
+    },
+    {
+      sequelize,
+      modelName: "users",
+    }
+  );
+  return Users;
+};
